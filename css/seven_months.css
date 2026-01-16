@@ -1,0 +1,219 @@
+/* --- CORE RESET & FONT --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Shantell Sans', cursive;
+    background: #050505;
+    color: white;
+    min-height: 100vh;
+    overflow: hidden; /* Stages handle their own scrolling */
+}
+
+/* --- DYNAMIC AURORA BACKGROUND --- */
+.aurora-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle at 50% 50%, #0a0a0f 0%, #000000 100%);
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.25;
+    animation: blob-float 20s infinite alternate cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.blob-1 { width: 500px; height: 500px; background: #ec4899; top: -10%; left: -10%; }
+.blob-2 { width: 450px; height: 450px; background: #7c3aed; bottom: 5%; right: -5%; animation-delay: -5s; }
+.blob-3 { width: 300px; height: 300px; background: #2563eb; top: 40%; left: 30%; animation-delay: -10s; }
+
+@keyframes blob-float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(80px, 50px) scale(1.2); }
+}
+
+/* --- STAGE SYSTEM --- */
+.stage-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hidden { display: none !important; }
+
+/* --- GLASSMORPHISM ELEMENTS --- */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 2.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* --- STAGE 1: PROGRESS RING --- */
+.progress-ring__circle {
+    transition: stroke-dashoffset 100ms linear;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+    filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.5));
+}
+
+/* --- STAGE 2: DRAGGABLES (STICKY NOTES) --- */
+.draggable { 
+    position: absolute;
+    width: 120px;
+    height: 150px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 4px;
+    box-shadow: 8px 10px 20px rgba(0,0,0,0.3);
+    cursor: grab;
+    z-index: 20;
+    user-select: none;
+    touch-action: none;
+}
+
+.note-blue { background: #bae6fd; color: #0369a1; }
+.note-yellow { background: #fef08a; color: #854d0e; }
+.note-orange { background: #fed7aa; color: #9a3412; }
+.note-pink { background: #fbcfe8; color: #9d174d; }
+
+/* --- STAGE 3: TICKET --- */
+.ticket-shadow {
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5));
+    transition: transform 0.5s ease;
+}
+
+.ticket-shape {
+    mask-image: radial-gradient(circle at 0% 50%, transparent 20px, black 21px),
+                radial-gradient(circle at 100% 50%, transparent 20px, black 21px);
+    -webkit-mask-image: radial-gradient(circle at 0% 50%, transparent 20px, black 21px),
+                        radial-gradient(circle at 100% 50%, transparent 20px, black 21px);
+}
+
+/* --- STAGE 4: POLAROID STACK --- */
+.polaroid-vibe {
+    transition: transform 0.6s cubic-bezier(0.23,1,0.32,1), opacity 0.6s;
+    cursor: pointer;
+    position: absolute;
+    inset: 0;
+    background: white;
+    padding: 12px 12px 48px 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.polaroid-vibe img {
+    width: 100%;
+    height: 100%;
+    object-cover: center;
+    border-radius: 2px;
+}
+
+.caption {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #334155;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.polaroid-exit {
+    transform: translate(-180%, -40%) rotate(-30deg) !important;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* --- STAGE 5: FINAL CARD --- */
+.card-container { 
+    perspective: 2000px;
+    width: 310px;
+    height: 460px;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    position: relative;
+    cursor: pointer;
+}
+
+.card-inner.is-flipped { 
+    transform: rotateY(-180deg); 
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    background: #ffffff;
+    padding: 30px 10px 30px 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 15px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.letter-text {
+    color: #1e293b;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    text-align: left;
+}
+
+/* --- BUTTON & MISC --- */
+.shimmer-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.shimmer-btn::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: shimmer 3s infinite linear;
+}
+
+@keyframes shimmer {
+    0% { transform: translate(-120%, -120%) rotate(45deg); }
+    100% { transform: translate(120%, 120%) rotate(45deg); }
+}
+
+/* Custom Scrollbar for Letter */
+.card-scroll::-webkit-scrollbar { width: 4px; }
+.card-scroll::-webkit-scrollbar-track { background: transparent; }
+.card-scroll::-webkit-scrollbar-thumb { background: #f472b6; border-radius: 10px; }

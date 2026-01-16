@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🔒 Protected with Love</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="antialiased">
+
+<div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+</div>
+
+<div id="error-popup" class="hidden fixed top-8 left-1/2 -translate-x-1/2 z-50 transition-all duration-300">
+    <div class="bg-red-500/20 backdrop-blur-md text-red-200 px-6 py-3 rounded-full border border-red-500/30 flex items-center gap-2 shadow-2xl">
+        <span>⚠️</span>
+        <span class="text-sm font-medium">That's not it, try again my love</span>
+    </div>
+</div>
+
+<div class="relative w-full max-w-[380px] mx-4">
+    <div class="glass-card rounded-[2.5rem] px-8 py-12 text-center relative overflow-hidden">
+        
+        <div class="lock-bounce mb-8">
+            <div class="w-20 h-20 mx-auto bg-gradient-to-tr from-pink-500 to-purple-500 rounded-3xl flex items-center justify-center shadow-lg rotate-12">
+                <span id="lock-emoji" class="text-4xl -rotate-12 transition-transform duration-500">🔒</span>
+            </div>
+        </div>
+
+        <h1 class="text-2xl font-bold text-white mb-2 tracking-tight">Our Private Space</h1>
+        <p class="text-white/50 text-sm mb-10 leading-relaxed">
+            A beautiful memory is locked inside.<br>Only your code can open it.
+        </p>
+
+        <div id="input-container" class="space-y-4">
+            <div class="relative">
+                <input 
+                    type="password" 
+                    id="password-input" 
+                    placeholder="Enter your secret code"
+                    class="w-full px-6 py-4 pr-14 bg-white/5 border border-white/10 rounded-2xl text-white placeholder-white/20 text-center text-lg transition-all input-focus-glow focus:bg-white/10"
+                    autocomplete="off"
+                />
+                <button 
+                    type="button"
+                    id="toggle-password"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/80 transition-colors focus:outline-none"
+                    aria-label="Toggle password visibility"
+                >
+                    <span id="eye-icon" class="text-xl">👁️</span>
+                </button>
+            </div>
+
+            <button 
+                id="unlock-btn"
+                class="shimmer w-full py-4 bg-gradient-to-r from-pink-500 to-pink-600 text-white font-bold rounded-2xl shadow-lg shadow-pink-500/20 transition-all transform active:scale-95"
+            >
+                Unlock the Magic
+            </button>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-white/5">
+            <p class="text-white/20 text-[11px] uppercase tracking-widest mb-2 font-medium">Need a hint?</p>
+            <div class="bg-white/5 rounded-xl p-3 inline-block">
+                <p class="text-pink-300/60 text-xs italic">
+                    "Think of your name... what numbers does it hold for us?" ✨
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

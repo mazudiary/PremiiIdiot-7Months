@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>7 Months of Us 💖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/seven_months.css">
+</head>
+<body class="antialiased overflow-hidden">
+
+    <div class="aurora-bg fixed inset-0 pointer-events-none">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div id="stage-1" class="stage-container flex items-center justify-center">
+        <div class="glass-panel p-10 md:p-12 text-center max-w-sm mx-4">
+            <span class="text-pink-400 text-xs tracking-[0.3em] uppercase mb-4 block">Our Journey</span>
+            <h1 class="text-3xl md:text-4xl font-bold bg-gradient-to-b from-white to-pink-200 bg-clip-text text-transparent mb-4">
+                Seven Months
+            </h1>
+            <p class="text-white/40 text-sm leading-relaxed mb-8">Every second has been a blessing. Ready to see why?</p>
+
+            <div id="hold-trigger" class="relative flex items-center justify-center mx-auto w-32 h-32 cursor-pointer group">
+                <div class="absolute inset-0 bg-pink-500/20 rounded-full blur-xl group-hover:bg-pink-500/30 transition-all"></div>
+                <svg class="w-full h-full relative z-10">
+                    <circle cx="64" cy="64" r="60" stroke="rgba(255,255,255,0.1)" stroke-width="2" fill="transparent"/>
+                    <circle id="progress-bar" cx="64" cy="64" r="60" stroke="#f472b6" stroke-width="4" fill="transparent"
+                            class="progress-ring__circle" stroke-dasharray="377" stroke-dashoffset="377"/>
+                </svg>
+                <div class="absolute text-3xl group-active:scale-125 transition-transform">❤️</div>
+            </div>
+            <p class="mt-8 text-pink-300/40 text-[10px] uppercase tracking-[0.2em] animate-pulse">Hold to enter</p>
+        </div>
+    </div>
+
+    <div id="stage-2" class="stage-container hidden opacity-0 flex items-center justify-center">
+        <div class="text-center w-full px-4">
+            <h2 class="text-xl text-white/80 mb-10 tracking-wide">First, let's clear away the distance...</h2>
+            <div class="relative glass-panel w-80 h-80 mx-auto flex items-center justify-center overflow-hidden border-dashed border-white/20">
+                <button id="gift-btn" class="shimmer-btn w-24 h-24 bg-gradient-to-br from-rose-400 to-pink-600 rounded-3xl shadow-2xl flex items-center justify-center z-10">
+                    <span class="text-4xl">🎁</span>
+                </button>
+                <div class="draggable note-blue">Longing</div>
+                <div class="draggable note-yellow">Waiting</div>
+                <div class="draggable note-orange">Missing</div>
+                <div class="draggable note-pink">Distance</div>
+            </div>
+            <p class="mt-6 text-white/30 text-xs">Toss them away with your finger</p>
+        </div>
+    </div>
+
+    <div id="stage-3" class="stage-container hidden opacity-0 flex items-center justify-center">
+        <div class="text-center px-6 max-w-md">
+            <div class="ticket-shadow">
+                <div class="bg-[#1a1a1a] rounded-3xl p-8 border-2 border-amber-200/20 relative overflow-hidden ticket-shape">
+                    <div class="absolute -left-4 top-1/2 -translate-y-1/2 w-8 h-8 bg-black rounded-full"></div>
+                    <div class="absolute -right-4 top-1/2 -translate-y-1/2 w-8 h-8 bg-black rounded-full"></div>
+                    <h2 class="text-amber-200 text-xs tracking-[0.5em] uppercase mb-6 opacity-60">The Golden Ticket</h2>
+                    <p class="text-white text-xl font-light italic mb-8">“Valid for a lifetime of late-night calls & infinite smiles”</p>
+                    <div class="flex justify-between items-center border-t border-white/10 pt-6">
+                        <span class="text-white/20 text-[10px]">NO: 07-2024</span>
+                        <span class="text-amber-200/40 text-[10px]">EST. FOREVER</span>
+                    </div>
+                </div>
+            </div>
+            <button id="claim-btn" class="mt-12 text-pink-300 text-sm tracking-widest hover:text-white transition-colors">
+                CLAIM THIS MOMENT →
+            </button>
+        </div>
+    </div>
+
+    <div id="stage-4" class="stage-container hidden opacity-0 flex items-center justify-center">
+    <div class="text-center">
+        <h2 class="text-xl font-light text-white/60 mb-12">Scrapbook of us</h2>
+        
+        <div id="photo-stack" class="relative w-64 h-80 mx-auto">
+            
+            <div class="polaroid-vibe p-3 pb-12 rounded-sm shadow-2xl rotate-[6deg] z-10">
+                <img src="images/longing.png" class="object-cover w-full h-full grayscale-[0.1]">
+                <p class="caption">Longing</p>
+            </div>
+
+            <div class="polaroid-vibe p-3 pb-12 rounded-sm shadow-2xl rotate-[-4deg] z-20">
+                <img src="images/wating.jpg" class="object-cover w-full h-full grayscale-[0.1]">
+                <p class="caption">Waiting</p>
+            </div>
+
+            <div class="polaroid-vibe p-3 pb-12 rounded-sm shadow-2xl rotate-[3deg] z-30">
+                <img src="images/missing.jpg" class="object-cover w-full h-full grayscale-[0.1]">
+                <p class="caption">Missing</p>
+            </div>
+
+            <div class="polaroid-vibe p-3 pb-12 rounded-sm shadow-2xl rotate-[-2deg] z-40">
+                <img src="images/distance.jpg" class="object-cover w-full h-full grayscale-[0.1]">
+                <p class="caption">Distance</p>
+            </div>
+
+        </div>
+        
+        <p class="mt-16 text-white/20 text-xs uppercase tracking-[0.3em] animate-pulse">Tap to peel away</p>
+    </div>
+</div>
+
+    <div id="stage-5" class="stage-container hidden opacity-0 flex items-center justify-center">
+        <div class="text-center px-4">
+            <div class="card-container mx-auto">
+                <div class="card-inner" id="final-card">
+                    <div class="card-face shadow-2xl bg-[#121212]">
+                        <img src="images/cover.jpg" class="w-full h-full object-cover opacity-60">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent flex items-end justify-center pb-10">
+                            <span class="text-white tracking-[0.3em] font-light uppercase text-sm">Open the heart</span>
+                        </div>
+                    </div>
+                    <div class="card-face card-back shadow-2xl">
+                        <div class="card-scroll scroll-refined">
+                            <p class="letter-text">
+                                Seven months ago, we chose each other, not perfectly, not easily,
+                        but honestly, with hearts that believed even when the road felt unsure.
+
+                        <br><br>
+                        In these seven months, we learned how to wait, how to care, how to stay
+                        on quiet days, on heavy days, and even from far away.
+                        Love didn’t rush us; it held our hands and taught us patience.
+
+                        <br><br>
+                        Then came my birthday month, a month that felt warmer because of you.
+                        On my birthday, you were the very first soul to wish me.
+                        I told you no money was needed,
+                        yet when I had nothing to treat Labu, Tanjim, and Ruku
+                        who were celebrating my day, you still stood beside me.
+                        You sent me 1000 taka through bKash,
+                        even carrying the extra 20 taka cash‑out charge,
+                        because caring for me is just who you are.
+
+                        <br><br>
+                        And I’ll never forget that day when I had no internet at all,
+                        and there was no way for me to recharge.
+                        The world felt silent, but your heart didn’t stop.
+                        You found a way, recharged 30 taka just so we could talk,
+                        just so I could hear your voice, laugh with you,
+                        and feel close to you even from far away.
+                        That small call, that tiny effort, meant the entire world to me.
+
+                        <br><br>
+                        Those moments taught me that love isn’t about grand gestures;
+                        it’s about showing up, listening, understanding, and being there
+                        even in the smallest, quietest ways.
+
+                        <br><br>
+                        I am so happy that you achieved your job, my love.
+                        Don’t panic, don’t rush, I know who you are.
+                        You are my champion, my life partner, my calm in the storm.
+                        Be happy, always. ❤️
+
+                        <br><br>
+                        Thank you for being my comfort, my laughter, my safe place.
+                        Thank you for being my partner, my peace, my forever.
+                        If seven months can feel this deep and beautiful,
+                        I can only imagine how magical a lifetime with you will be,
+                        my life partner.
+                        </p>
+                            </p>
+                            <div class="mt-10 pt-6 border-t border-pink-50 text-pink-500 font-bold text-center italic">
+                                Yours forever, and a day more. 💗
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/seven_months.js"></script>
+</body>
+</html>
